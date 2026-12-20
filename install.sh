@@ -61,10 +61,23 @@ install() {
   [[ -d "${WALLPAPER_DIR}/${name}" ]] && rm -rf "${WALLPAPER_DIR}/${name}"*
   [[ -f "${LATTE_DIR}/${name}.layout.latte" ]] && rm -rf "${LATTE_DIR}/${name}*.layout.latte"
 
-  cp -r "${SRC_DIR}/Kvantum/${name}"                                                   "${KVANTUM_DIR}"
+  # Install each Kvantum variant into its own matching directory so Kvantum can discover it
+  for kv_cfg in "${SRC_DIR}/Kvantum/${name}/"*.kvconfig; do
+    local kv_name="$(basename "${kv_cfg}" .kvconfig)"
+    rm -rf "${KVANTUM_DIR}/${kv_name}"
+    mkdir -p "${KVANTUM_DIR}/${kv_name}"
+    cp -r "${SRC_DIR}/Kvantum/${name}/${kv_name}.kvconfig" "${KVANTUM_DIR}/${kv_name}/"
+    [[ -f "${SRC_DIR}/Kvantum/${name}/${kv_name}.svg" ]] && cp -r "${SRC_DIR}/Kvantum/${name}/${kv_name}.svg" "${KVANTUM_DIR}/${kv_name}/"
+  done
 
   if [[ "${opaque}" == "true" ]]; then
-    cp -r "${SRC_DIR}/Kvantum/${name}-opaque"                                          "${KVANTUM_DIR}"
+    for kv_cfg in "${SRC_DIR}/Kvantum/${name}-opaque/"*.kvconfig; do
+      local kv_name="$(basename "${kv_cfg}" .kvconfig)"
+      rm -rf "${KVANTUM_DIR}/${kv_name}"
+      mkdir -p "${KVANTUM_DIR}/${kv_name}"
+      cp -r "${SRC_DIR}/Kvantum/${name}-opaque/${kv_name}.kvconfig" "${KVANTUM_DIR}/${kv_name}/"
+      [[ -f "${SRC_DIR}/Kvantum/${name}-opaque/${kv_name}.svg" ]] && cp -r "${SRC_DIR}/Kvantum/${name}-opaque/${kv_name}.svg" "${KVANTUM_DIR}/${kv_name}/"
+    done
   fi
 
   cp -r "${SRC_DIR}/wallpaper/${name}"*                                                "${WALLPAPER_DIR}"

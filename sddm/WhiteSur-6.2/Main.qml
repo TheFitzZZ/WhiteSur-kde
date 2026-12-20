@@ -69,7 +69,7 @@ Item {
         anchors.fill: parent
 
         property bool uiVisible: true
-        property bool blockUI: mainStack.depth > 1 || userListComponent.mainPasswordBox.text.length > 0 || inputPanel.keyboardActive || config.type !== "image"
+        property bool blockUI: mainStack.depth > 1 || userListComponent.mainPasswordBox.text.length > 0 || inputPanel.keyboardVisible || config.type !== "image"
 
         hoverEnabled: true
         drag.filterChildren: true
@@ -206,7 +206,7 @@ Item {
                     return parts.join(" • ");
                 }
 
-                actionItemsVisible: !inputPanel.keyboardActive
+                actionItemsVisible: !inputPanel.keyboardVisible
                 actionItems: [
                     ActionButton {
                         icon.name: "/usr/share/sddm/themes/WhiteSur/assets/suspend_primary.svgz"
@@ -313,7 +313,7 @@ Item {
             }
         }
 
-        VirtualKeyboardLoader {
+        VirtualKeyboard {
             id: inputPanel
 
             z: 1
@@ -350,7 +350,7 @@ Item {
                     sddm.login(username, password, sessionButton.currentIndex)
                 }
 
-                actionItemsVisible: !inputPanel.keyboardActive
+                actionItemsVisible: !inputPanel.keyboardVisible
                 actionItems: [
                     ActionButton {
                         icon.name: "/usr/share/sddm/themes/WhiteSur/assets/suspend_primary.svgz"
@@ -452,12 +452,12 @@ Item {
 
                 text: i18ndc("plasma_lookandfeel_org.kde.lookandfeel", "Button to show/hide virtual keyboard", "Virtual Keyboard")
                 font.pointSize: config.fontSize
-                icon.name: inputPanel.keyboardActive ? "input-keyboard-virtual-on" : "input-keyboard-virtual-off"
+                icon.name: inputPanel.keyboardVisible ? "input-keyboard-virtual-on" : "input-keyboard-virtual-off"
                 onClicked: {
                     // Otherwise the password field loses focus and virtual keyboard
                     // keystrokes get eaten
                     userListComponent.mainPasswordBox.forceActiveFocus();
-                    inputPanel.showHide()
+                    inputPanel.toggle()
                 }
                 visible: false
 
