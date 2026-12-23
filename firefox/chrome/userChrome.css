@@ -1,0 +1,149 @@
+/* WhiteSur macOS traffic-light window buttons for Firefox CSD */
+.titlebar-buttonbox {
+  --titlebar-button-size: 16px !important;
+  --titlebar-button-spacing: 4px !important;
+  --titlebar-button-end-spacing: 12px !important;
+}
+
+.titlebar-button {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.titlebar-button > .toolbarbutton-icon {
+  width: 16px !important;
+  height: 16px !important;
+  background-size: 16px 16px !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-color: transparent !important;
+  list-style-image: none !important;
+  transition: none !important;
+}
+
+.titlebar-button:hover > .toolbarbutton-icon,
+.titlebar-button:hover:active > .toolbarbutton-icon {
+  background-color: transparent !important;
+}
+
+/* Light theme */
+.titlebar-close > .toolbarbutton-icon {
+  background-image: url("titlebuttons/titlebutton-close.svg") !important;
+}
+.titlebar-min > .toolbarbutton-icon {
+  background-image: url("titlebuttons/titlebutton-minimize.svg") !important;
+}
+.titlebar-max > .toolbarbutton-icon,
+.titlebar-restore > .toolbarbutton-icon {
+  background-image: url("titlebuttons/titlebutton-maximize.svg") !important;
+}
+
+.titlebar-close:hover > .toolbarbutton-icon {
+  background-image: url("titlebuttons/titlebutton-close-hover.svg") !important;
+}
+.titlebar-min:hover > .toolbarbutton-icon {
+  background-image: url("titlebuttons/titlebutton-minimize-hover.svg") !important;
+}
+.titlebar-max:hover > .toolbarbutton-icon {
+  background-image: url("titlebuttons/titlebutton-maximize-hover.svg") !important;
+}
+.titlebar-restore:hover > .toolbarbutton-icon,
+:root[sizemode="maximized"] .titlebar-max:hover > .toolbarbutton-icon {
+  background-image: url("titlebuttons/titlebutton-unmaximize-hover.svg") !important;
+}
+
+.titlebar-close:active > .toolbarbutton-icon {
+  background-image: url("titlebuttons/titlebutton-close-active.svg") !important;
+}
+.titlebar-min:active > .toolbarbutton-icon {
+  background-image: url("titlebuttons/titlebutton-minimize-active.svg") !important;
+}
+.titlebar-max:active > .toolbarbutton-icon {
+  background-image: url("titlebuttons/titlebutton-maximize-active.svg") !important;
+}
+.titlebar-restore:active > .toolbarbutton-icon,
+:root[sizemode="maximized"] .titlebar-max:active > .toolbarbutton-icon {
+  background-image: url("titlebuttons/titlebutton-unmaximize-active.svg") !important;
+}
+
+:root:-moz-window-inactive .titlebar-close > .toolbarbutton-icon,
+:root:-moz-window-inactive .titlebar-min > .toolbarbutton-icon,
+:root:-moz-window-inactive .titlebar-max > .toolbarbutton-icon,
+:root:-moz-window-inactive .titlebar-restore > .toolbarbutton-icon {
+  background-image: url("titlebuttons/titlebutton-backdrop.svg") !important;
+}
+:root:-moz-window-inactive .titlebar-close:hover > .toolbarbutton-icon {
+  background-image: url("titlebuttons/titlebutton-close-backdrop.svg") !important;
+}
+:root:-moz-window-inactive .titlebar-min:hover > .toolbarbutton-icon {
+  background-image: url("titlebuttons/titlebutton-minimize-backdrop.svg") !important;
+}
+:root:-moz-window-inactive .titlebar-max:hover > .toolbarbutton-icon {
+  background-image: url("titlebuttons/titlebutton-maximize-backdrop.svg") !important;
+}
+:root:-moz-window-inactive .titlebar-restore:hover > .toolbarbutton-icon,
+:root[sizemode="maximized"]:-moz-window-inactive .titlebar-max:hover > .toolbarbutton-icon {
+  background-image: url("titlebuttons/titlebutton-unmaximize-backdrop.svg") !important;
+}
+
+/* Dark theme */
+@media (prefers-color-scheme: dark) {
+  .titlebar-close > .toolbarbutton-icon {
+    background-image: url("titlebuttons/titlebutton-close-dark.svg") !important;
+  }
+  .titlebar-min > .toolbarbutton-icon {
+    background-image: url("titlebuttons/titlebutton-minimize-dark.svg") !important;
+  }
+  .titlebar-max > .toolbarbutton-icon,
+  .titlebar-restore > .toolbarbutton-icon {
+    background-image: url("titlebuttons/titlebutton-maximize-dark.svg") !important;
+  }
+
+  .titlebar-close:hover > .toolbarbutton-icon {
+    background-image: url("titlebuttons/titlebutton-close-hover-dark.svg") !important;
+  }
+  .titlebar-min:hover > .toolbarbutton-icon {
+    background-image: url("titlebuttons/titlebutton-minimize-hover-dark.svg") !important;
+  }
+  .titlebar-max:hover > .toolbarbutton-icon {
+    background-image: url("titlebuttons/titlebutton-maximize-hover-dark.svg") !important;
+  }
+  .titlebar-restore:hover > .toolbarbutton-icon,
+  :root[sizemode="maximized"] .titlebar-max:hover > .toolbarbutton-icon {
+    background-image: url("titlebuttons/titlebutton-unmaximize-hover-dark.svg") !important;
+  }
+
+  .titlebar-close:active > .toolbarbutton-icon {
+    background-image: url("titlebuttons/titlebutton-close-active-dark.svg") !important;
+  }
+  .titlebar-min:active > .toolbarbutton-icon {
+    background-image: url("titlebuttons/titlebutton-minimize-active-dark.svg") !important;
+  }
+  .titlebar-max:active > .toolbarbutton-icon {
+    background-image: url("titlebuttons/titlebutton-maximize-active-dark.svg") !important;
+  }
+  .titlebar-restore:active > .toolbarbutton-icon,
+  :root[sizemode="maximized"] .titlebar-max:active > .toolbarbutton-icon {
+    background-image: url("titlebuttons/titlebutton-unmaximize-active-dark.svg") !important;
+  }
+
+  :root:-moz-window-inactive .titlebar-close > .toolbarbutton-icon,
+  :root:-moz-window-inactive .titlebar-min > .toolbarbutton-icon,
+  :root:-moz-window-inactive .titlebar-max > .toolbarbutton-icon,
+  :root:-moz-window-inactive .titlebar-restore > .toolbarbutton-icon {
+    background-image: url("titlebuttons/titlebutton-backdrop-dark.svg") !important;
+  }
+  :root:-moz-window-inactive .titlebar-close:hover > .toolbarbutton-icon {
+    background-image: url("titlebuttons/titlebutton-close-backdrop-dark.svg") !important;
+  }
+  :root:-moz-window-inactive .titlebar-min:hover > .toolbarbutton-icon {
+    background-image: url("titlebuttons/titlebutton-minimize-backdrop-dark.svg") !important;
+  }
+  :root:-moz-window-inactive .titlebar-max:hover > .toolbarbutton-icon {
+    background-image: url("titlebuttons/titlebutton-maximize-backdrop-dark.svg") !important;
+  }
+  :root:-moz-window-inactive .titlebar-restore:hover > .toolbarbutton-icon,
+  :root[sizemode="maximized"]:-moz-window-inactive .titlebar-max:hover > .toolbarbutton-icon {
+    background-image: url("titlebuttons/titlebutton-unmaximize-backdrop-dark.svg") !important;
+  }
+}

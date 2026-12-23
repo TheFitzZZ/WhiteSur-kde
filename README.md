@@ -30,6 +30,12 @@ install opaque theme version:
 ./install.sh --opaque
 ```
 
+install Firefox macOS traffic-light window buttons (CSD):
+
+```sh
+./firefox/install.sh
+```
+
 ## Recommendations
 
 - For better looking please use this pack with [Kvantum engine](https://github.com/tsujan/Kvantum/blob/master/Kvantum/INSTALL.md#distributions).
